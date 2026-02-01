@@ -4,13 +4,14 @@ import { useState, useCallback } from "react";
 import Navbar from "@/components/Navbar";
 import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
+import ExportModal from "@/components/ExportModal";
 import { useExpenses } from "@/hooks/useExpenses";
-import { downloadCSV } from "@/lib/utils";
 import { Expense } from "@/lib/types";
 
 export default function ExpensesPage() {
   const { expenses, loaded, addExpense, updateExpense, deleteExpense } = useExpenses();
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const [showExport, setShowExport] = useState(false);
 
   const handleSubmit = useCallback(
     (data: { amount: number; category: Expense["category"]; description: string; date: string }) => {
@@ -55,10 +56,13 @@ export default function ExpensesPage() {
           </div>
           {expenses.length > 0 && (
             <button
-              onClick={() => downloadCSV(expenses)}
-              className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
+              onClick={() => setShowExport(true)}
+              className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors inline-flex items-center gap-2"
             >
-              Export CSV
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              Export Data
             </button>
           )}
         </div>
@@ -84,6 +88,12 @@ export default function ExpensesPage() {
           </div>
         </div>
       </main>
+
+      <ExportModal
+        open={showExport}
+        onClose={() => setShowExport(false)}
+        expenses={expenses}
+      />
     </>
   );
 }
