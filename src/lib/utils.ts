@@ -90,12 +90,12 @@ export function filterExpenses(
 }
 
 export function exportToCSV(expenses: Expense[]): string {
-  const headers = ["Date", "Category", "Description", "Amount"];
+  const headers = ["Date", "Category", "Amount", "Description"];
   const rows = expenses.map((e) => [
     e.date,
     e.category,
-    `"${e.description.replace(/"/g, '""')}"`,
     e.amount.toFixed(2),
+    `"${e.description.replace(/"/g, '""')}"`,
   ]);
   return [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
 }
