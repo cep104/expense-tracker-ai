@@ -31,3 +31,21 @@ input[type="number"]::-webkit-outer-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+/* Cloud export panel slide-down */
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cloud-panel-enter {
+  animation: panel-enter 0.2s ease-out;
+}
+
+/* Toast pop-up */
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.cloud-toast {
+  animation: toast-in 0.25s ease-out;
+}

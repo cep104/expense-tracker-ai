@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
 import { useExpenses } from "@/hooks/useExpenses";
-import { downloadCSV } from "@/lib/utils";
 import { Expense } from "@/lib/types";
 
 export default function ExpensesPage() {
@@ -54,12 +54,15 @@ export default function ExpensesPage() {
             </p>
           </div>
           {expenses.length > 0 && (
-            <button
-              onClick={() => downloadCSV(expenses)}
-              className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
+            <Link
+              href="/export"
+              className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors inline-flex items-center gap-2"
             >
-              Export CSV
-            </button>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+              </svg>
+              Export Hub
+            </Link>
           )}
         </div>
 
